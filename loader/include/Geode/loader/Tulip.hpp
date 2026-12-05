@@ -2,6 +2,9 @@
 
 #include <Geode/platform/platform.hpp>
 #include <tulip/TulipHook.hpp>
+#include <Geode/binding/AdminReportedMeta.hpp>
+#include <Geode/binding/AdminAbuseMeta.hpp>
+#include <Geode/binding/EnterEffectAnimValue.hpp>
 #include "../Prelude.hpp"
 
 namespace geode::hook {

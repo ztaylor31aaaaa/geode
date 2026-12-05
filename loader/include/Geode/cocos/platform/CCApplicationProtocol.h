@@ -25,6 +25,8 @@ THE SOFTWARE.
 #ifndef __CC_APPLICATION_PROTOCOL_H__
 #define __CC_APPLICATION_PROTOCOL_H__
 
+#include "CCCommon.h"
+
 NS_CC_BEGIN
 
 enum TargetPlatform
@@ -52,60 +54,59 @@ enum TargetPlatform
 
 class CC_DLL CCApplicationProtocol
 {
-    GEODE_FRIEND_MODIFY
 public:
 
-    virtual ~CCApplicationProtocol() {}
+    ~CCApplicationProtocol() {}
 
     /**
     @brief    Implement CCDirector and CCScene init code here.
     @return true    Initialize success, app continue.
     @return false   Initialize failed, app terminate.
     */
-    virtual bool applicationDidFinishLaunching() { return true; }
+    bool applicationDidFinishLaunching() { return true; }
 
     /**
     @brief  The function be called when the application enter background
     @param  the pointer of the application
     */
-    virtual void applicationDidEnterBackground() {}
+    void applicationDidEnterBackground() {}
 
     /**
     @brief  The function be called when the application enter foreground
     @param  the pointer of the application
     */
-    virtual void applicationWillEnterForeground() {}
+    void applicationWillEnterForeground() {}
 
     // @note RobTop Addition
-    virtual void applicationWillBecomeActive() {}
+    void applicationWillBecomeActive() {}
     // @note RobTop Addition
-    virtual void applicationWillResignActive() {}
+    void applicationWillResignActive() {}
     // @note RobTop Addition
-    virtual void applicationWillTerminate() {}
+    void applicationWillTerminate() {}
     // @note RobTop Addition
-    virtual void trySaveGame(bool) {}
+    void trySaveGame(bool) {}
     // @note RobTop Addition
-    virtual void gameDidSave() {}
+    void gameDidSave() {}
 
     /**
     @brief    Callback by CCDirector for limit FPS.
     @interval       The time, expressed in seconds, between current frame and next.
     */
-    virtual void setAnimationInterval(double interval) {}
+    void setAnimationInterval(double interval) {}
 
     /**
     @brief Get current language config
     @return Current language config
     */
-    virtual ccLanguageType getCurrentLanguage() { return kLanguageEnglish; }
+    ccLanguageType getCurrentLanguage() { return kLanguageEnglish; }
 
     /**
      @brief Get target platform
      */
-    virtual TargetPlatform getTargetPlatform() { return kTargetWindows; }
+    TargetPlatform getTargetPlatform() { return kTargetWindows; }
 
     // @note RobTop Addition
-    virtual void openURL(const char* url) {}
+    void openURL(const char* url) {}
 };
 
 // end of platform group

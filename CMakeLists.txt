@@ -382,20 +382,34 @@ endif()
 if (GEODE_SET_TARGET_AS_SYSTEM)
 	target_include_directories(GeodeBindings SYSTEM PUBLIC
 		${GEODE_LOADER_PATH}/include
+		${GEODE_LOADER_PATH}/include/Geode/cocos
 		${GEODE_LOADER_PATH}/include/Geode/cocos/include
 		${GEODE_LOADER_PATH}/include/Geode/cocos/extensions
+		${GEODE_LOADER_PATH}/include/Geode/cocos/platform
+		${GEODE_LOADER_PATH}/include/Geode/cocos/robtop
 		${GEODE_LOADER_PATH}/include/Geode/fmod
 	)
 else()
 	target_include_directories(GeodeBindings PUBLIC
 		${GEODE_LOADER_PATH}/include
+		${GEODE_LOADER_PATH}/include/Geode/cocos
 		${GEODE_LOADER_PATH}/include/Geode/cocos/include
 		${GEODE_LOADER_PATH}/include/Geode/cocos/extensions
+		${GEODE_LOADER_PATH}/include/Geode/cocos/platform
+		${GEODE_LOADER_PATH}/include/Geode/cocos/robtop
 		${GEODE_LOADER_PATH}/include/Geode/fmod
 	)
 endif()
 target_link_directories(GeodeBindings PUBLIC ${GEODE_LOADER_PATH}/include/link)
 target_link_libraries(GeodeBindings PUBLIC fmt::fmt TulipHookInclude mat-json std23::nontype_functional GeodeResult asp arc)
+# Disable unity build for GeodeBindings to fix C1017 with MSVC 19.44
+set_target_properties(GeodeBindings PROPERTIES UNITY_BUILD OFF)
+# Pass GD version to bindings for conditional compilation
+target_compile_definitions(GeodeBindings PUBLIC GEODE_COMP_GD_VERSION=${GEODE_COMP_GD_VERSION})
+# Force-include CCCommon.h (which includes CCPlatformMacros.h) to define NS_CC_BEGIN, CC_DLL, ccLanguageType, etc. for cocos headers
+if(MSVC)
+	target_compile_options(GeodeBindings PRIVATE /FI"Geode/cocos/platform/CCCommon.h")
+endif()
 if (TARGET debase-rt)
   debase_depends(${PROJECT_NAME} GeodeBindings)
 else()
